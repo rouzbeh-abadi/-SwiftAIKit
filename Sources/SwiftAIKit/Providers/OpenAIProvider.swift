@@ -104,9 +104,17 @@ public struct OpenAIProvider: AIProvider {
         request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
 
+        var allMessages = messages
+        if options.responseFormat == .json {
+            let hasJSONMention = messages.contains { $0.content.localizedCaseInsensitiveContains("json") }
+            if !hasJSONMention {
+                allMessages.insert(.system("Respond with valid JSON only."), at: 0)
+            }
+        }
+
         var body: [String: Any] = [
             "model": model,
-            "messages": messages.map { ["role": $0.role.rawValue, "content": $0.content] },
+            "messages": allMessages.map { ["role": $0.role.rawValue, "content": $0.content] },
             "temperature": options.temperature,
             "max_tokens": options.maxTokens,
             "stream": stream
