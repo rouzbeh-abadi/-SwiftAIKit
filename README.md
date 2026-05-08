@@ -2,7 +2,7 @@
 
 A lightweight Swift package for integrating multiple AI providers into iOS and macOS apps through a single, unified API.
 
-[![CI](https://github.com/rouzbeh-abadi/SwiftAIKit/actions/workflows/ci.yml/badge.svg)](https://github.com/rouzbeh-abadi/SwiftAIKit/actions/workflows/ci.yml)
+[![CI](https://github.com/rouzbeh-abadi/-SwiftAIKit/actions/workflows/ci.yml/badge.svg)](https://github.com/rouzbeh-abadi/-SwiftAIKit/actions/workflows/ci.yml)
 
 ## Features
 
@@ -26,14 +26,14 @@ Add SwiftAIKit to your project using Swift Package Manager.
 In Xcode, go to **File > Add Package Dependencies** and enter:
 
 ```
-https://github.com/rouzbeh-abadi/SwiftAIKit.git
+https://github.com/rouzbeh-abadi/-SwiftAIKit.git
 ```
 
 Or add it to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/rouzbeh-abadi/SwiftAIKit.git", from: "0.1.0")
+    .package(url: "https://github.com/rouzbeh-abadi/-SwiftAIKit.git", from: "0.1.0")
 ]
 ```
 
